@@ -1,0 +1,14 @@
+# This workspace can also contain private originals and exports.
+# New project files must be listed here before staging.
+/*
+!/.gitignore
+!/index.html
+!/LICENSE
+!/README.md
+!/docs/
+!/tests/
+!/manifest.webmanifest
+!/sw.js
+!/icons/
+.DS_Store
+node_modules/
