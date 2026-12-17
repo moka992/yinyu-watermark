@@ -2,6 +2,7 @@
 # New project files must be listed here before staging.
 /*
 !/.gitignore
+!/.github/
 !/index.html
 !/LICENSE
 !/README.md

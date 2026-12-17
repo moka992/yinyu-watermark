@@ -63,7 +63,7 @@
 | `tests/editor.cjs` | 响应式布局、编辑、格式、透明度、批量导出及错误处理 |
 | `tests/mobile.cjs` | 触控、旋转、窄屏长文件名和停止本地服务后的离线重开 |
 
-测试使用 Node.js 22 和 Playwright，仅开发时需要。测试会自行生成样本，不会读取你的照片。
+[跨平台测试](https://github.com/moka992/yinyu-watermark/actions/workflows/test.yml) 在 Windows、Linux 和 macOS 运行。测试使用 Node.js 22 和 Playwright，仅开发时需要。测试会自行生成样本，不会读取你的照片。
 
 ```sh
 npm install --no-save --package-lock=false playwright@1.62.1

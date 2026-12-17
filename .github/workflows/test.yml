@@ -1,0 +1,45 @@
+name: Browser tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - index.html
+      - sw.js
+      - manifest.webmanifest
+      - icons/**
+      - tests/**
+      - .github/workflows/test.yml
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: ${{ matrix.os }} · ${{ matrix.engines }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            engines: chromium
+          - os: ubuntu-latest
+            engines: chromium firefox
+          - os: macos-latest
+            engines: chromium webkit
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.62.1
+      - run: npx playwright install --with-deps ${{ matrix.engines }}
+      - run: node tests/editor.cjs ${{ matrix.engines }}
+      - name: Touch, window changes and offline restart
+        if: runner.os == 'macOS'
+        run: node tests/mobile.cjs
